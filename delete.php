@@ -1,15 +1,10 @@
-<?php 
-include 'db.php'; 
+<?php
+require 'dp.php';
 
 $id = $_GET['id'];
+$stmt = $pdo->prepare("DELETE FROM students WHERE id = ?");
+$stmt->execute([$id]);
 
-$sql = "DELETE FROM students WHERE id=$id";
-
-if ($conn->query($sql) === TRUE) {
-    echo "Student deleted successfully!";
-    header("Location: view.php"); // redirect back to list
-    exit();
-} else {
-    echo "Error deleting record: " . $conn->error;
-}
+header("Location: index.php");
+exit;
 ?>

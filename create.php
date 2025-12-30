@@ -1,21 +1,28 @@
-<?php
-require'dp.php';
-try{ 
-if($_SERVER['REQUEST_METHOD']==="POST"&&isset($_POST['add_student'])){
-$name =$_POST['name'];
-$email=$_POST['email'];
-$course=$_POST['course'];
+<?php  
 
-$sql ="INSERT INTO students(name,email,course) VALUES(?,?,?)";
-$stmt=$pdo->prepare($sql) ;
-$stmt->execute([$name,$email,$course]); 
-echo"student added";
+require 'dp.php';
+try{
+    if($_SERVER['REQUEST_METHOD']==="POST"&& isset($_POST['add_student'])){
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $course = $_POST['course'];
+
+    $sql = "INSERT INTO students (name, email, course) VALUES(?,?,?)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$name, $email, $course]);
+
+    echo "<h3 style='color:green;'>Student added</h3>";
+
+    header("Location: index.php");
+    
 }}
-catch(PDOException $e) { 
-die("failed to insert student".$e->getMessage());
-
+catch(PDOException $e){
+    die("Failed to insert student".$e->getMessage());
 }
-?>
+
+
+
+ ?>
 
 
 <!DOCTYPE html>
@@ -37,5 +44,6 @@ die("failed to insert student".$e->getMessage());
         Course:<input type="text" name="course" required><br>
         <button type="submit" name="add_student">Add Student</button>
     </form>
+
 </body>
 </html>
